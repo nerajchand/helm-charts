@@ -1,0 +1,55 @@
+{{- $fullname := include "kubernetes-event-exporter.fullname" . }}
+{{- range $key, $route := .Values.httpRoutes }}
+{{- if $route.enabled }}
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: {{ $route.name | default (ternary $fullname (printf "%s-%s" $fullname $key | trunc 63 | trimSuffix "-") (eq $key "default")) }}
+  namespace: {{ $.Release.Namespace }}
+  labels:
+    {{- include "kubernetes-event-exporter.labels" $ | nindent 4 }}
+    {{- with $route.labels }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+  {{- with $route.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  parentRefs:
+    {{- range (required (printf "httpRoutes.%s.parent is required" $key) $route.parent) }}
+    - name: {{ .name }}
+      {{- with .namespace }}
+      namespace: {{ . }}
+      {{- end }}
+      {{- with .sectionName }}
+      sectionName: {{ . }}
+      {{- end }}
+    {{- end }}
+  hostnames:
+    {{- range (required (printf "httpRoutes.%s.hostnames is required" $key) $route.hostnames) }}
+    - {{ . | quote }}
+    {{- end }}
+  rules:
+    {{- range (required (printf "httpRoutes.%s.rules is required" $key) $route.rules) }}
+    - matches:
+        {{- toYaml .matches | nindent 8 }}
+      {{- with .filters }}
+      filters:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      backendRefs:
+        {{- if .target }}
+        {{- toYaml .target | nindent 8 }}
+        {{- else }}
+        - name: {{ default $fullname ($route.target).name }}
+          port: {{ default $.Values.service.port ($route.target).port }}
+        {{- end }}
+      {{- with .timeouts }}
+      timeouts:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+    {{- end }}
+{{- end }}
+{{- end }}

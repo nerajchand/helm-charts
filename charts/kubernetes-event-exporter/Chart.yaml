@@ -1,0 +1,21 @@
+apiVersion: v2
+name: kubernetes-event-exporter
+description: Kubernetes Event Exporter makes it easy to export Kubernetes events to
+  other tools, thereby enabling better event observability, custom alerts and aggregation.
+type: application
+version: 0.1.0
+appVersion: "0.1.2"
+home: https://github.com/nerajchand/kubernetes-event-exporter
+sources:
+  - https://github.com/nerajchand/kubernetes-event-exporter
+
+annotations:
+  category: Infrastructure
+
+keywords:
+  - alerting
+  - event exporting
+  - events
+  - kubernetes events
+  - monitoring
+  - observability
