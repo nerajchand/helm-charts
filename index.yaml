@@ -19,6 +19,31 @@ entries:
     urls:
     - https://github.com/nerajchand/helm-charts/releases/download/counter-0.1.0/counter-0.1.0.tgz
     version: 0.1.0
+  kubernetes-event-exporter:
+  - annotations:
+      category: Infrastructure
+    apiVersion: v2
+    appVersion: 0.1.2
+    created: "2026-12-03T03:54:11.429885686Z"
+    description: Kubernetes Event Exporter makes it easy to export Kubernetes events
+      to other tools, thereby enabling better event observability, custom alerts and
+      aggregation.
+    digest: 265adc1bf442ed61c7390c57a42e7a72e301118765ce34a999424473500d1121
+    home: https://github.com/nerajchand/kubernetes-event-exporter
+    keywords:
+    - alerting
+    - event exporting
+    - events
+    - kubernetes events
+    - monitoring
+    - observability
+    name: kubernetes-event-exporter
+    sources:
+    - https://github.com/nerajchand/kubernetes-event-exporter
+    type: application
+    urls:
+    - https://github.com/nerajchand/helm-charts/releases/download/kubernetes-event-exporter-0.1.0/kubernetes-event-exporter-0.1.0.tgz
+    version: 0.1.0
   nkp-workshop:
   - apiVersion: v2
     appVersion: 0.1.1
@@ -30,4 +55,4 @@ entries:
     urls:
     - https://github.com/nerajchand/helm-charts/releases/download/nkp-workshop-0.1.1/nkp-workshop-0.1.1.tgz
     version: 0.1.1
-generated: "2024-08-29T04:47:35.685020985Z"
+generated: "2026-12-03T03:54:11.429899161Z"
